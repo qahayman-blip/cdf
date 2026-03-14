@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>منارة المعلّم · المجمع الأول · تدريس العربية</title>
+  <!-- Font Awesome 6 (مجاني) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- خطوط عربية حديثة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0c111b;
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      color: #eef3fc;
+      line-height: 1.7;
+      padding: 1.5rem;
+      min-height: 100vh;
+    }
+
+    .platform {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: rgba(18, 24, 38, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1px solid #2e405f;
+      border-radius: 50px;
+      padding: 2rem 2rem;
+      box-shadow: 0 30px 60px -20px #000000, 0 0 0 1px #1f314d inset;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 7vw, 4rem);
+      font-weight: 800;
+      background: linear-gradient(145deg, #ffffff, #c9e2ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+      margin-bottom: 0.25rem;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 2.6rem);
+      font-weight: 700;
+      color: #d3e6ff;
+      border-right: 8px solid #3b82f6;
+      padding-right: 1.5rem;
+      margin: 3rem 0 2rem 0;
+    }
+
+    h3 {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2rem 0 1.2rem;
+      color: #deedff;
+    }
+
+    h3 i {
+      color: #3b82f6;
+      background: #1d2e48;
+      padding: 0.6rem;
+      border-radius: 20px;
+      font-size: 1.8rem;
+    }
+
+    .badge {
+      background: #12263f;
+      border: 1px solid #3b6cb7;
+      border-radius: 60px;
+      padding: 0.4rem 2rem;
+      display: inline-block;
+      font-size: 1.2rem;
+      margin-bottom: 1.8rem;
+      box-shadow: 0 4px 15px #00000050;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .grid-2, .grid-3 {
+      display: grid;
+      gap: 2rem;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+    @media (max-width: 992px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .platform { padding: 1.5rem; }
+    }
+
+    .card {
+      background: #0f1e32;
+      border: 1px solid #2a4168;
+      border-radius: 40px;
+      padding: 2rem;
+      transition: 0.2s;
+      box-shadow: 0 20px 30px -15px #000000b0;
+    }
+
+    .card:hover {
+      border-color: #527bcb;
+      transform: translateY(-3px);
+    }
+
+    .list-star {
+      list-style: none;
+    }
+    .list-star li {
+      display: flex;
+      gap: 1rem;
+      background: #0b1628;
+      padding: 1rem 1.8rem;
+      border-radius: 60px;
+      border: 1px solid #2f4b7a;
+      margin-bottom: 1rem;
+      align-items: center;
+    }
+    .list-star li i {
+      color: #2ecf8e;
+      font-size: 1.5rem;
+      min-width: 2rem;
+    }
+
+    .case-study {
+      background: #071b2f;
+      border-radius: 40px;
+      padding: 2rem;
+      border: 1px solid #b57c4a;
+      margin: 2rem 0;
+      box-shadow: 0 0 0 1px #6b4d2e inset;
+    }
+
+    .case-study h4 {
+      color: #ffb85c;
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .case-study h4 i { color: #f5a623; }
+
+    .activity {
+      background: #17324d;
+      border-radius: 40px;
+      padding: 2rem 2.2rem;
+      margin: 2.5rem 0;
+      border-right: 8px solid #f5b342;
+    }
+
+    .fig-note {
+      background: #102e48;
+      border-radius: 30px;
+      padding: 0.8rem 2rem;
+      display: inline-block;
+      margin: 1rem 0;
+      border: 1px dashed #3b82f6;
+    }
+
+    hr {
+      border: none;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #3b82f6, #a855f7, transparent);
+      margin: 4rem 0;
+    }
+
+    .footer-info {
+      background: #0e1b2c;
+      border-radius: 50px;
+      padding: 2.5rem;
+      margin-top: 4rem;
+      border: 1px solid #2b4780;
+      text-align: center;
+      color: #aac4f0;
+    }
+
+    .small-note {
+      color: #99b9e6;
+      font-size: 0.95rem;
+      text-align: center;
+      margin-top: 2rem;
+      border-top: 1px solid #28436b;
+      padding-top: 2rem;
+    }
+
+    .table-custom {
+      background: #11243a;
+      border-radius: 30px;
+      padding: 1.5rem;
+      overflow-x: auto;
+      margin: 1.5rem 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #e0ecff;
+    }
+    td, th {
+      border: 1px solid #3c5d8c;
+      padding: 0.8rem;
+      text-align: center;
+    }
+
+    /* تجاوب إضافي */
+    @media (max-width: 600px) {
+      body { padding: 0.8rem; }
+      .platform { border-radius: 30px; padding: 1.2rem; }
+      .badge { font-size: 1rem; padding: 0.3rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="platform">
+
+  <!-- ========== الرأس المطور ========== -->
+  <div style="display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 1rem;">
+    <div>
+      <span class="badge"><i class="fas fa-chalkboard-teacher"></i> المجمع الأول · تعليمية العربية</span>
+      <h1>منارة المعلّم<br><span style="font-size: clamp(1.8rem, 4vw, 2.4rem); background: linear-gradient(145deg,#e2c29f,#ffffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">تطوير أساليب نشطة للتّعليم والتّعلّم</span></h1>
+    </div>
+    <div style="background:#142e4b; border-radius: 60px; padding: 0.6rem 1.8rem; border:1px solid #3b6cb7;">
+      <i class="fas fa-book-open"></i> وحدات ١–٤
+    </div>
+  </div>
+
+  <!-- ========== مقدمة البرنامج (مُعاد صياغتها) ========== -->
+  <div class="card" style="margin:2.5rem 0;">
+    <p style="font-size: 1.2rem;"><i class="fas fa-quote-right" style="color:#3b82f6; font-size: 2rem; margin-left: 0.7rem;"></i> 
+    برنامج التطوير المهني المستمر للمعلّمين – نسخة اللغة العربية. يهدف إلى تحسين الممارسات التعليمية في صفوف المرحلة المتوسطة والعليا (٧–١٢) عبر استراتيجيات تفاعلية نشطة. صُمّم المجمع الأول ليكون دليلك لإعادة تصميم دروسك بأسلوب يضع المتعلّم في القلب، ويوظّف البيئة المحلية، ويعزز بيئة صفية محفّزة، ويرتقي بمعرفتك المهنية.</p>
+  </div>
+
+  <!-- ========== قائمة المحتويات (مختصرة) ========== -->
+  <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2.5rem;">
+    <span style="background:#102d49; border-radius: 40px; padding:0.6rem 2rem;"><i class="fas fa-puzzle-piece"></i> ١- استراتيجيات التعلّم النشط</span>
+    <span style="background:#102d49; border-radius: 40px; padding:0.6rem 2rem;"><i class="fas fa-tree"></i> ٢- استثمار البيئة المحليّة</span>
+    <span style="background:#102d49; border-radius: 40px; padding:0.6rem 2rem;"><i class="fas fa-door-open"></i> ٣- البيئة الصفّية المتمركزة حول الطالب</span>
+    <span style="background:#102d49; border-radius: 40px; padding:0.6rem 2rem;"><i class="fas fa-brain"></i> ٤- المعرفة المهنية والتأمّل</span>
+  </div>
+
+  <!-- ========== الوحدة الأولى : استراتيجيات التعلّم النشط ========== -->
+  <h2><i class="fas fa-puzzle-piece"></i> الوحدة الأولى: تطوير استراتيجيات التعلّم النشط</h2>
+  <div class="card">
+    <p>يتطوّر دور المعلّم باستمرار، ولم يعد مجرد ناقل للمعرفة. التعلّم النشط يحوّل الطالب إلى باحث وشريك في بناء الدرس. تبدأ هذه الوحدة بتأمل ذاتي لممارساتك الحاليّة.</p>
+    <ul class="list-star">
+      <li><i class="fas fa-check"></i> <strong>نتاجاتك:</strong> تربط بين الاستراتيجيات النشطة وتطور التعلّم، وتوظف العمل الثنائي لتعزيز الفهم.</li>
+    </ul>
+  </div>
+
+  <!-- نشاط 1 (بصيغة جديدة) -->
+  <div class="activity">
+    <i class="fas fa-clipboard-list" style="font-size:2rem; margin-left: 1.5rem;"></i>
+    <strong>نشاط (١) – مرآة الممارسة:</strong> تأمل كيف تدير حصصك. استخدم الجدول التالي (دائماً، غالباً، أحياناً، نادراً، نادراً جداً) لـ١٥ عبارة تصف تفاعلك مع الطلبة. مثلاً: "أطلب من الطلبة إحضار معلومات خارجية لدعم الدرس". سجل نتائجك في دفترك الخاص.
+  </div>
+
+  <!-- دراسة حالة 1 (بدلاً من عامر، نستخدم "رامي") -->
+  <div class="case-study">
+    <h4><i class="fas fa-chalkboard"></i> دراسة حالة (١) – رامي والوصف الإبداعي</h4>
+    <p><strong>رامي</strong> معلّم لغة عربية للصف الثامن. أراد تدريس "الوصف" بطريقة غير تقليدية. قسّم الطلبة إلى مجموعات، ووزع بطاقات تحوي صوراً لأشخاص من بيئات مختلفة (طبيب، شرطي، مهندس...). طلب منهم استخراج مفردات وصفية (لون الشعر، تعابير الوجه، الحركة) ثم كتابة فقرة وصفية. بعدها عرضت كل مجموعة عملها، واستخدم زملاؤهم بطاقة تقييم بمعايير محدّدة (استخدام الحواس، النعوت، التدرج من العام للخاص). تفاعل الجميع، حتى الطلبة الخجولون شاركوا. علّق رامي الأعمال على جدار الصف.</p>
+    <p><i class="fas fa-lightbulb" style="color:#f5b342;"></i> <strong>تعليق:</strong> مزج رامي بين العمل الجماعي، التقييم الذاتي، والكتابة الإبداعية. جسّد مبدأ "شارك تتعلم" ورفع ثقة الطلبة بأنفسهم.</p>
+  </div>
+
+  <!-- شرح مختصر عن مثلث التعلّم النشط -->
+  <div class="card">
+    <h3><i class="fas fa-triangle-exclamation"></i> مثلّث التعلّم النشط</h3>
+    <p>قاعدته المتعلّم، وساقاه: المعلّم المبتكر والوسائل المحفّزة. العقل يبني المعرفة بالتفاعل مع الآخرين، فالحوار والمناقشة يثريان الفهم.</p>
+  </div>
+
+  <!-- دراسة حالة 2 (مروان → نضال) -->
+  <div class="case-study">
+    <h4><i class="fas fa-language"></i> دراسة حالة (٢) – نضال وقصّة "الجزم"</h4>
+    <p><strong>نضال</strong> يدرّس النحو للصف الثامن. أراد ترسيخ مفهوم "جزم الفعل المضارع المعتلّ". استخدم فكرة درامية: قسّم الطلاب إلى مجموعتين (مجموعة الأفعال المضارعة، ومجموعة الجوازم). كتبوا الأفعال على بطاقات، وقام "الجازم" بقصّ حرف العلّة من البطاقة باستخدام مقص بلاستيكي. الطلبة تفاعلوا بحركة وضحك، وتذكر القاعدة لأنها ارتبطت بحركة "القطع". بعدها ملأوا جدولاً يتضمن الفعل قبل وبعد الجزم وصياغة جمل جديدة. قال أحدهم: "صرنا نعرف ليش بنحذف حرف العلّة!"</p>
+    <p><i class="fas fa-lightbulb"></i> <strong>تعليق:</strong> التمثيل الحركي جسّر الفجوة بين القاعدة المجرّدة والتطبيق، وأشرك جميع الطلبة.</p>
+  </div>
+
+  <!-- نشاط 2 -->
+  <div class="activity">
+    <strong>نشاط (٢) – جرّب التمثيل:</strong> اختر قاعدة نحوية (كرفع الفعل المضارع أو نصب المفعول لأجله) وصمم نشاطاً تمثيلياً مشابهاً. ناقشه مع زميل ونفذه في صفك.
+  </div>
+
+  <hr>
+
+  <!-- ========== الوحدة الثانية : استثمار البيئة المحلية ========== -->
+  <h2><i class="fas fa-tree"></i> الوحدة الثانية: البيئة المحليّة مصدر تعلّم</h2>
+  <div class="card">
+    <p>البيئة المحليّة (الناس، الأماكن، القصص) كنز من الموارد. توظيفها يربط اللغة بالحياة، ويجعل التعلّم نابضاً بالواقع.</p>
+  </div>
+
+  <!-- دراسة حالة 3 (محمد → سامي) -->
+  <div class="case-study">
+    <h4><i class="fas fa-people"></i> دراسة حالة (٣) – سامي والأمثال الشعبيّة</h4>
+    <p><strong>سامي</strong> خطّط لدرس "الأمثال والحكم". قبل الدرس بأسبوع، بدأ يستخدم أمثالاً في حديثه. طلب من الطلبة جمع أمثال من أهاليهم وجيرانهم. في الصف، كتبوا الأمثال على بطاقات وعلّقوها. استضاف رجلين من المجتمع (أحدهما راوية أمثال). ناقش الطلبة المعاني ثم صاغوا الأمثال بالفصحى، وحلّلوها بلاغياً. أنهوا المشروع بإصدار كتيّب "من حكمتنا" بعد الاستعانة بمعلم الفنون. نُشر الكتيّب في حفل مدرسي.</p>
+    <p><i class="fas fa-lightbulb"></i> <strong>تعليق:</strong> استثمار العلاقات المجتمعية والتراث الشفوي حوّل الدرس إلى مشروع حياة، ونمّى البحث والتوثيق.</p>
+  </div>
+
+  <!-- دراسة حالة 4 (جهاد → كمال) -->
+  <div class="case-study">
+    <h4><i class="fas fa-ad"></i> دراسة حالة (٤) – كمال والإعلانات</h4>
+    <p><strong>كمال</strong> في غزة، أعد درساً عن "الإعلان". كلّف مجموعات برصد إعلانات من الشارع والتلفاز (المرئي والمسموع). حللوا لغتها وقيمها. ثم أعدّ كل طالب إعلاناً بالفصحى لمنتج أو فكرة، وناقشوا الفرق بين الإعلان الهادف والمضلّل. عُرضت الإعلانات في معرض صفي.</p>
+    <p><i class="fas fa-lightbulb"></i> <strong>تعليق:</strong> ربط الدرس بالواقع الملموس، ودرّب الطلبة على النقد والتمييز بين الغث والسمين.</p>
+  </div>
+
+  <!-- نشاط 5 -->
+  <div class="activity">
+    <strong>نشاط (٥) – ابحث في محيطك:</strong> حدد موضوعاً في منهاجك (كالمواطنة، أو الصناعات التقليدية) وخطط لكيفية استثمار شخصيات أو أماكن من المجتمع المحلي لدعمه.
+  </div>
+
+  <hr>
+
+  <!-- ========== الوحدة الثالثة : البيئة الصفية المتمركزة حول الطالب ========== -->
+  <h2><i class="fas fa-door-open"></i> الوحدة الثالثة: الصفّ بيئة محفزة</h2>
+  <div class="card">
+    <p>تنظيم الغرفة الصفية وطرائق عرض الأعمال تؤثر في التحصيل والدافعية. نستعرض نماذج لترتيب المقاعد، والجداريات التفاعلية.</p>
+  </div>
+
+  <!-- دراسة حالة 5 (مروان → باسل) -->
+  <div class="case-study">
+    <h4><i class="fas fa-theater-masks"></i> دراسة حالة (٥) – باسل ومسرحة المنهاج</h4>
+    <p><strong>باسل</strong> أعد درس القصة بتحويله إلى مشروع مسرحي. قبل البدء بأسبوع، حفّز الطلبة بأسئلة. قسّمهم لأربع مجموعات، اختاروا قصصاً قصيرة، وزّعوا الأدوار، وأعدّوا ديكورات بسيطة. عرضوا مسرحياتهم في الصف، وناقشوا عناصر القصة (الشخصيات، العقدة، الحلّ). لاحظ باسل حماساً غير مسبوق، حتى من الطلبة الهادئين.</p>
+    <p><i class="fas fa-lightbulb"></i> <strong>تعليق:</strong> الطالب محور العملية، والمسرح أداة تعلم نشطة تدمج اللغة بالإبداع.</p>
+  </div>
+
+  <!-- دراسة حالة 6 (صابرين → يسرى) -->
+  <div class="case-study">
+    <h4><i class="fas fa-globe"></i> دراسة حالة (٦) – يسرى والهجرة في الشعر</h4>
+    <p><strong>يسرى</strong> خططت لدرس "الوطن في الشعر". قسّمت الطلبة لمجموعات، كل مجموعة تدرس مرحلة (الجاهلي، العباسي، الحديث). جمعوا قصائد، حلّلوها، وربطوها بالسياق التاريخي. استنتجوا تطوّر مفهوم الوطن. أعدّوا لوحات جدارية تعرض نتائجهم.</p>
+    <p><i class="fas fa-lightbulb"></i> <strong>تعليق:</strong> توزيع العمل يوسع الأفق، والملصقات تجعل التعلّم مرئياً ومشتركاً.</p>
+  </div>
+
+  <!-- عرض الأعمال -->
+  <div class="card">
+    <h3><i class="fas fa-paint-roller"></i> إستراتيجيات عرض الأعمال</h3>
+    <p>خصص زاوية أو جدارية لكل صف. غيّر المعروضات شهرياً. أشرك الطلبة في اختيار العمل الذي سيعرض. قدّم تغذية راجعة تقديرية.</p>
+  </div>
+
+  <!-- نشاط 8 -->
+  <div class="activity">
+    <strong>نشاط (٨) – أنشئ ركناً تعليمياً:</strong> اختر موضوعاً جديداً. صمم لوحة عرض تفاعلية (صور، خرائط ذهنية، بطاقات). شجّع الطلبة على إضافة موادهم. وثّق تفاعلهم.
+  </div>
+
+  <hr>
+
+  <!-- ========== الوحدة الرابعة : معرفة المعلّم المهنية ========== -->
+  <h2><i class="fas fa-brain"></i> الوحدة الرابعة: النمو المهني والتأمّل</h2>
+  <div class="card">
+    <p>المعلّم المتطوّر هو من يواصل التأمل في ممارساته، ويبني شبكات تعاون مع زملائه. نستعرض مفهوم "الممارسة التأملية" و"مجتمع الممارسة".</p>
+  </div>
+
+  <!-- دراسة حالة 7 (سمر وحسن → منى ومالك) -->
+  <div class="case-study">
+    <h4><i class="fas fa-hands-helping"></i> دراسة حالة (٧) – منى ومالك: انتقال مهني</h4>
+    <p><strong>منى</strong> معلمة متمرسة أخذت إجازة أمومة. المدير اختار <strong>مالك</strong> (معلم لغة عربية للصف الثامن) ليحلّ محلها في الصف الأول الثانوي. رغم خبرته، شعر بالقلق. طلب مهلة أيام، وقام بتأمّل ذاتي: راجع ملفّات المنهاج، تحدث إلى منى، اطّلع على سجلّات الطلبة، وتعاون مع زملاء المرحلة. بعد دراسة متأنية، قبل المهمّة وشعر بالثقة. تطوّرت معرفته بصورة ملحوظة.</p>
+    <p><i class="fas fa-lightbulb"></i> <strong>تعليق:</strong> التأمل والاستفادة من الزملاء والوثائق يسهّل الانتقال ويثري الخبرة.</p>
+  </div>
+
+  <!-- دراسة حالة 8 (لبنى → ريم) -->
+  <div class="case-study">
+    <h4><i class="fas fa-book-reader"></i> دراسة حالة (٨) – ريم ومشكلة القراءة</h4>
+    <p><strong>ريم</strong> لاحظت ضعفاً في القراءة لدى طالبات الصف السابع. صنّفت المهارات القرائية، وأجرت اختباراً قبلياً. تعاونت مع مديرة المدرسة والمشرفة التربوية وأولياء الأمور. وضعت خطة متكاملة: بطاقات مهارات، جلسات استماع لأقراص مسجلة، ملفات متابعة فردية، وتحفيز يومي. شاركت معلمات المواد الأخرى بتعزيز الفصحى. بعد فصل، تحسّن أداء الطالبات كثيراً.</p>
+    <p><i class="fas fa-lightbulb"></i> <strong>تعليق:</strong> حل المشكلات يتطلب رصداً دقيقاً، وتخطيطاً تعاونياً، وإشراكاً لكل الأطراف.</p>
+  </div>
+
+  <!-- نشاط 10 -->
+  <div class="activity">
+    <strong>نشاط (١٠) – خطّتك للتطوير:</strong> حدد مشكلة تواجهك (ضعف في الإملاء، عزوف عن القراءة...). ادرسها، شكّل فريق دعم، ضع خطة عمل بمراحل زمنية، وشارك نتائجك مع الزملاء.
+  </div>
+
+  <!-- دورة التأمل -->
+  <div class="card">
+    <h3><i class="fas fa-rotate-left"></i> دورة التّأمّل المهني</h3>
+    <p>تأمل قبل الدرس – أثناء الدرس – بعد الدرس. اسأل نفسك: ما الذي نجح؟ ما الذي يحتاج تغييراً؟ كيف يمكن تحسينه؟ دوّن إجاباتك.</p>
+  </div>
+
+  <!-- مجتمع الممارسة -->
+  <div class="card">
+    <h3><i class="fas fa-users-between-lines"></i> مجتمع الممارسة المهنية</h3>
+    <p>مجموعة من الزملاء يلتقون بانتظام لمناقشة تحديات التدريس وتبادل الأفكار. يمكن أن يكون اللقاء أسبوعياً لمدة نصف ساعة.</p>
+  </div>
+
+  <!-- نشاط 11 -->
+  <div class="activity">
+    <strong>نشاط (١١) – تعاون مع زميل:</strong> اختر وحدة دراسية مع زميل. خططا معاً لدرس باستراتيجية جديدة. احضر أحدكما حصة الآخر وقدّما تغذية راجعة بناءة.
+  </div>
+
+  <hr>
+
+  <!-- ========== ختام البرنامج ========== -->
+  <div class="card" style="background:#102a44; border-color:#3b82f6;">
+    <p style="font-size:1.4rem; text-align:center;"><i class="fas fa-crown" style="color:gold;"></i> أنهيت المجمع التدريبي الأول. أنت الآن قادر على تصميم دروس نشطة، توظف فيها البيئة، وتراعي الفروق الفردية، وتطوّر ممارساتك باستمرار.</p>
+  </div>
+
+  <!-- ========== حقوق الملكية الفكرية (بدون معلومات الأونروا) ========== -->
+  <div class="footer-info">
+    <i class="fas fa-copyright"></i> جميع المواد التعليمية متاحة للتطوير المهني. يمكن تبادلها وتكييفها لدعم تعليم اللغة العربية.
+  </div>
+
+  <div class="small-note">
+    <i class="fas fa-moon-stars"></i> منارة المعلّم – تصميم متجاوب بالكامل. تمت إعادة صياغة المحتوى بأساليب جديدة مع الحفاظ على المضمون التربوي.
+  </div>
+
+</div> <!-- نهاية platform -->
+</body>
+</html>
